@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>UVLivePainter</RootNamespace>
+    <AssemblyName>UVLivePainter</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <Company>UVLivePainter</Company>
+    <Product>UVLivePainter</Product>
+    <Description>FBXモデルにブラシで直接テクスチャを描けるWindows用ペイントツール。UVウィンドウとリアルタイム同期。</Description>
+
+    <!-- WinUI 3, unpackaged: no MSIX needed, runs as a plain exe folder. -->
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <WindowsAppSDKBootstrapInitialize>true</WindowsAppSDKBootstrapInitialize>
+    <!-- MakePri.exe is Windows-only; skip PRI generation for cross-builds. -->
+    <AppxGeneratePriEnabled Condition="'$(OS)' != 'Windows_NT'">false</AppxGeneratePriEnabled>
+    <!-- Required even unpackaged: without it dotnet publish omits
+         resources.pri and the app crashes at launch (0xc000027b). -->
+    <EnableMsixTooling Condition="'$(OS)' == 'Windows_NT'">true</EnableMsixTooling>
+    <!-- Self-contained publish (build.ps1 -SelfContained) bundles the
+         Windows App SDK runtime; the default stays framework-dependent. -->
+    <WindowsAppSDKSelfContained Condition="'$(SelfContained)' == 'true'">true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
+    <!-- Direct3D 11 GPU rendering for the 3D viewport (SwapChainPanel). -->
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.8.3" />
+    <ProjectReference Include="..\UVLivePainter.Core\UVLivePainter.Core.csproj" />
+  </ItemGroup>
+
+</Project>

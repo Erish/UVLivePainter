@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>UVLivePainter.Core</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>Platform-independent core for UVLivePainter: FBX import (binary/ASCII), ray-UV picking, brush painting, tile undo, PNG codec.</Description>
+  </PropertyGroup>
+
+</Project>
