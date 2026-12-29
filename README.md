@@ -63,4 +63,5 @@ cd UVLivePainter
 
 ## バージョン
 
+- v0.1.1 — build.ps1 のパースエラー修正（Windows PowerShell 5.1 が BOM なし UTF-8 を Shift-JIS として読むため、build.ps1 を ASCII のみに変更）
 - v0.1.0 — 初版

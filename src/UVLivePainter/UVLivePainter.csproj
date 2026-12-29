@@ -8,7 +8,7 @@
     <AssemblyName>UVLivePainter</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Company>UVLivePainter</Company>
     <Product>UVLivePainter</Product>
     <Description>FBXモデルにブラシで直接テクスチャを描けるWindows用ペイントツール。UVウィンドウとリアルタイム同期。</Description>

@@ -1,10 +1,13 @@
 <#
 .SYNOPSIS
-  UVLivePainter (WinUI 3) を Windows 向けに発行します。
+  Publishes UVLivePainter (WinUI 3) for Windows.
+  NOTE: keep this file ASCII-only. Windows PowerShell 5.1 reads a BOM-less
+  .ps1 as the system code page (Shift-JIS), so non-ASCII text corrupts
+  string literals and breaks parsing.
 .EXAMPLE
-  .\build.ps1                    # フレームワーク依存版 (.NET 8 + Windows App Runtime 1.8 が必要)
-  .\build.ps1 -SelfContained     # ランタイム同梱版
-  .\build.ps1 -Runtime win-arm64 # ARM64 版
+  .\build.ps1                    # framework-dependent (.NET 8 + Windows App Runtime 1.8 required)
+  .\build.ps1 -SelfContained     # self-contained publish
+  .\build.ps1 -Runtime win-arm64 # ARM64 build
 #>
 param(
     [switch]$SelfContained,
@@ -26,9 +29,9 @@ dotnet publish src\UVLivePainter\UVLivePainter.csproj `
 
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-# resources.pri が生成されていないと起動時に落ちる (0xc000027b) ため確認する。
+# Without resources.pri the app crashes on startup (0xc000027b), so check for it.
 if (-not (Test-Path (Join-Path $Output "resources.pri"))) {
-    Write-Warning "resources.pri が $Output にありません。このままでは起動できない可能性があります。"
+    Write-Warning "resources.pri is missing from $Output; the app may fail to start."
 }
 
 $size = [math]::Round(((Get-ChildItem $Output -Recurse -File | Measure-Object Length -Sum).Sum) / 1MB, 2)
